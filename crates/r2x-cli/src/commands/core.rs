@@ -7,7 +7,7 @@ use std::process::{Command, Stdio};
 // Pin the published release commit. Unreleased commits can share its version
 // while exposing a different API.
 const R2X_CORE_PACKAGE_SPEC: &str =
-    "r2x-core @ https://github.com/NatLabRockies/r2x-core/archive/8a3240dc051f4632121e89dcab8fdeead665b7f3.zip";
+    "r2x-core @ https://github.com/NatLabRockies/r2x-core/archive/ec9a8b4a01e7591714d843305212108472aa19e9.zip";
 
 pub(crate) fn ensure_r2x_core_installed_for_cli() -> Result<(), Box<dyn std::error::Error>> {
     let mut config = Config::load()?;

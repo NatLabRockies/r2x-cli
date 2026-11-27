@@ -34,17 +34,14 @@ try:
 except ImportError:
     sys.exit(1)
 
-factory = getattr(DataStore, "from_plugin_config", None)
-if not callable(factory):
+configure_upgrades = getattr(DataStore, "configure_upgrades", None)
+load_file_mapping = getattr(DataStore, "load_file_mapping", None)
+if not callable(configure_upgrades) or not callable(load_file_mapping):
     sys.exit(1)
 try:
-    factory_signature = inspect.signature(factory)
-    if (
-        "plugin_config" not in factory_signature.parameters
-        or "path" not in factory_signature.parameters
-    ):
-        sys.exit(1)
-    factory_signature.bind(plugin_config=object(), path=".")
+    inspect.signature(DataStore).bind(path=".")
+    inspect.signature(configure_upgrades).bind(object(), plugin_config=object())
+    inspect.signature(load_file_mapping).bind(object(), object())
 except (TypeError, ValueError):
     sys.exit(1)
 

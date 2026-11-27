@@ -391,28 +391,41 @@ impl Bridge {
         let data_store_module = PyModule::import(py, "r2x_core.store")?;
         let data_store_class = data_store_module.getattr("DataStore")?;
 
-        let store = if let Some(config) = config_instance {
+        let store = data_store_class.call1((path.as_str(),)).map_err(|error| {
+            BridgeError::Python(format_python_error(
+                py,
+                error,
+                "Failed to instantiate DataStore",
+            ))
+        })?;
+
+        if let Some(config) = config_instance {
             let kwargs = PyDict::new(py);
             kwargs.set_item("plugin_config", config)?;
-            kwargs.set_item("path", path.as_str())?;
-            data_store_class
-                .call_method("from_plugin_config", (), Some(&kwargs))
+
+            store
+                .call_method("configure_upgrades", (), Some(&kwargs))
                 .map_err(|error| {
                     BridgeError::Python(format_python_error(
                         py,
                         error,
-                        "Failed to create DataStore from plugin config",
+                        "Failed to configure DataStore upgrades",
                     ))
-                })?
-        } else {
-            data_store_class.call1((path,)).map_err(|error| {
-                BridgeError::Python(format_python_error(
-                    py,
-                    error,
-                    "Failed to instantiate DataStore",
-                ))
-            })?
-        };
+                })?;
+
+            let mapping_path = config.getattr("fmap_path")?;
+            if mapping_path.call_method0("exists")?.extract::<bool>()? {
+                store
+                    .call_method1("load_file_mapping", (&mapping_path,))
+                    .map_err(|error| {
+                        BridgeError::Python(format_python_error(
+                            py,
+                            error,
+                            "Failed to load DataStore file mapping",
+                        ))
+                    })?;
+            }
+        }
 
         Ok(store)
     }
