@@ -145,8 +145,9 @@ Use `--no-banner` to suppress the interactive startup banner.
 
 Runtime commands manage the Python interpreter and virtual environment used
 by plugins.
-The CLI prepares required Python runtime dependencies automatically when a
-Python-backed command needs them.
+The CLI prepares required Python runtime dependencies automatically before
+executing plugins, reading systems, or inspecting package defaults.
+Machine-readable queries do not modify the managed environment.
 
 ```bash
 r2x python show
