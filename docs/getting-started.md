@@ -22,7 +22,7 @@ flowchart TD
 Complete [Installation](installation.md), [Python environment setup](environment.md), and [Verify the CLI](verify-installation.md).
 This tutorial additionally needs Git to obtain the shipped example package.
 The commands use a macOS or Linux shell; the example needs no external model dataset.
-It was exercised with CLI 0.1.15, Python 3.12, and r2x-core 0.9.0.
+It was exercised with CLI 0.1.15, Python 3.12, and r2x-core 1.0.0.
 
 ## Obtain and inspect the fixture
 
