@@ -13,6 +13,7 @@ from r2x_core import (
     UpgradeStep,
     UpgradeType,
 )
+from r2x_core.reader import DataReader
 
 
 class CoreConfig(PluginConfig):
@@ -37,8 +38,9 @@ class CoreSystemPlugin:
             raise TypeError("CLI did not provide an r2x-core DataStore")
         if store.list_data() != ["input"]:
             raise ValueError(f"unexpected configured store entries: {store.list_data()}")
-        if store["input"].fpath != store.folder / "input.csv":
+        if store["input"].relative_fpath != Path("input.csv"):
             raise ValueError("CLI loaded an unexpected input mapping")
+        DataReader().read_data_files((store["input"],), folder_path=store.folder)
         return System(name="cli-r2x-core-integration")
 
 

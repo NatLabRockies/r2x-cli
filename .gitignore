@@ -25,3 +25,6 @@ python-shim/
 docs/node_modules/
 docs/.astro/
 docs/dist/
+
+# env file
+cenv
